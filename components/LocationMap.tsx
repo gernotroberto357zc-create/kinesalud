@@ -1,60 +1,101 @@
 "use client";
-import { motion } from "framer-motion";
+
+import React from "react";
+
+const WHATSAPP_NUMBER = "34608765492";
+const MAPS_QUERY = encodeURIComponent(
+  "KineSalud Calle Serracines 2 Alcala de Henares Madrid"
+);
 
 export const LocationMap = () => {
-  // Coordenadas o dirección para el enlace de Google Maps
-  const mapUrl = "https://maps.app.goo.gl/XzTta2QYrdseNh5n8";
-  
   return (
-    <section className="max-w-6xl mx-auto px-6 py-20">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="bg-[#F5F5F7] rounded-[32px] overflow-hidden border border-gray-100 shadow-sm flex flex-col md:flex-row"
-      >
-        {/* Texto de ubicación */}
-        <div className="p-10 md:w-1/2 flex flex-col justify-center">
-          <span className="text-clinic-primary font-bold text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
-            <span className="w-2 h-2 bg-clinic-primary rounded-full animate-pulse"></span>
-            Nuestra Ubicación
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-clinic-secondary mb-6 tracking-tight">
-            Te esperamos en el <br /> corazón de la ciudad.
-          </h2>
-          <p className="text-clinic-muted text-lg mb-8 leading-relaxed">
-            Calle Serracines, 2 <br />
-            28806 Alcalá de Henares, Madrid (España)
-          </p>
-          <a 
-            href={mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-clinic-primary font-semibold hover:underline"
-          >
-            Ver en Google Maps 
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-          </a>
+    <section
+      id="contacto"
+      className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24 border-t border-border/60"
+    >
+      <div className="mb-12 md:mb-14">
+        <span className="text-primary font-semibold text-xs mb-3 block uppercase tracking-[0.18em]">
+          Ubicación y Contacto
+        </span>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+          Visítanos en Alcalá de Henares.
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Tarjeta de información */}
+        <div className="lg:col-span-5 bg-surface border border-border rounded-3xl p-8 md:p-10 flex flex-col justify-between gap-8">
+          <div className="space-y-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-1">
+                Dirección
+              </p>
+              <p className="text-lg font-semibold text-foreground">
+                Calle Serracines, 2
+              </p>
+              <p className="text-sm text-muted">
+                28805 Alcalá de Henares, Madrid
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-1">
+                Horario habitual
+              </p>
+              <p className="text-sm text-foreground">
+                Lunes a Viernes · Cita previa
+              </p>
+              <p className="text-xs text-muted mt-0.5">
+                Consulta tramos disponibles en agenda online
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-1">
+                Teléfono / WhatsApp
+              </p>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-base font-semibold text-primary hover:text-primary-hover transition-colors"
+              >
+                +34 608 765 492
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border/70">
+            <a
+              href="https://www.doctoralia.es/clinicas/kine-salud-2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center px-5 py-3 rounded-full text-sm font-semibold bg-primary text-white hover:bg-primary-hover transition-colors"
+            >
+              Pedir cita online
+            </a>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-full text-sm font-semibold border border-border text-foreground hover:bg-background text-center transition-colors"
+            >
+              Cómo llegar
+            </a>
+          </div>
         </div>
 
-        {/* Miniatura del Mapa (Redireccionable) */}
-        <div className="md:w-1/2 h-[300px] md:h-auto relative group cursor-pointer overflow-hidden">
-          <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-            {/* Imagen de mapa (puedes cambiar este Unsplash por una captura real de tu local en Google Maps) */}
-            <img 
-              src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqx9saSX2JT03pQoONigmyB6bzCO9_GIZBNAAMFD-M6-XsT1nHgx1mGrno7fsBWFTpqcZZ61-byreOPBckJyKdnar423JEi6r3sorSvH8MJ1chF_QGjp468d6sBtlYssZUWRcqvQw=s1024-v1" 
-              alt="Mapa de ubicación"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            {/* Overlay de cristal al pasar el mouse */}
-            <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors duration-300 flex items-center justify-center">
-              <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-bold text-clinic-secondary">
-                Abrir navegación →
-              </div>
-            </div>
-          </a>
+        {/* Mapa embebido */}
+        <div className="lg:col-span-7 min-h-[360px] rounded-3xl overflow-hidden border border-border bg-surface">
+          <iframe
+            title="Mapa de ubicación de KineSalud en Alcalá de Henares"
+            src={`https://www.google.com/maps?q=${MAPS_QUERY}&output=embed`}
+            className="w-full h-full min-h-[360px] border-0 grayscale-[25%] contrast-[1.02]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
