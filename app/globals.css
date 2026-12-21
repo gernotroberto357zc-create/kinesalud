@@ -1,49 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --primary: #0f766e;       /* Verde azulado clínico sobrio */
-  --primary-hover: #115e59;
-  --primary-soft: #f0fdfa;
-}
-
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-surface: var(--surface);
   --color-border: var(--border);
+  --color-muted: var(--muted);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
 
-  --font-sans: var(--font-plus-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+:root {
+  --background: #f6f9f8;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --border: #dce6e3;
+  --muted: #52636a;
+  --primary: #0f766e;
+  --primary-hover: #0d5e58;
+  --primary-soft: #e6f4f1;
+  --r-arco: 999px 999px 20px 20px;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
-  letter-spacing: -0.02em;
-  color: var(--foreground);
+h1,
+h2,
+.font-editorial {
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 96;
 }
 
-::selection {
-  background-color: #ccfbf1;
-  color: #134e4a;
+.arco-media {
+  border-radius: var(--r-arco);
+  overflow: hidden;
+  position: relative;
+  background: var(--primary-soft);
 }
