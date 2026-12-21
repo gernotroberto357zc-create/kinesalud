@@ -19,6 +19,12 @@ const revealVariant: Variants = {
   },
 };
 
+const WHATSAPP_URL =
+  "https://wa.me/34608765492?text=" +
+  encodeURIComponent(
+    "Hola KineSalud, me gustaría pedir cita o información en Alcalá de Henares."
+  );
+
 export default function Home() {
   return (
     <div className="relative overflow-x-clip">
@@ -40,36 +46,38 @@ export default function Home() {
           className="relative max-w-5xl mx-auto text-center"
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 text-xs font-semibold tracking-[0.18em] uppercase bg-primary-soft text-primary border border-primary/15 rounded-full">
-            Alcalá de Henares · Fisioterapia Avanzada
+            Alcalá de Henares · Clínica Multidisciplinar
           </span>
 
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-7 leading-[1.06]">
-            Tu bienestar en{" "}
+          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-foreground mb-7 leading-[1.06]">
+            Clínica multidisciplinar en{" "}
             <span className="block sm:inline text-primary font-semibold">
-              manos expertas.
+              Alcalá de Henares.
             </span>
           </h1>
 
           <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
-            Recuperación funcional, osteopatía, suelo pélvico y alivio del
-            dolor crónico con un diagnóstico individualizado y evidencia
-            clínica.
+            Fisioterapia, drenaje linfático, osteopatía y psicología con trato
+            privado y seguimiento real. Escríbenos por WhatsApp y te orientamos
+            sobre tu primera consulta.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
             <a
-              href="https://www.doctoralia.es/clinicas/kine-salud-2"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-base bg-primary text-white hover:bg-primary-hover shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
             >
-              Solicitar cita
+              Consultar por WhatsApp
             </a>
             <a
-              href="#servicios"
+              href="https://www.doctoralia.es/clinicas/kine-salud-2"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 px-4 py-3 font-semibold text-base text-foreground hover:text-primary transition-colors"
             >
-              <span>Nuestros tratamientos</span>
+              <span>Agenda en Doctoralia</span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
@@ -83,21 +91,21 @@ export default function Home() {
           <div className="mt-14 pt-8 border-t border-border/70 max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-muted">
             <div className="flex flex-col items-center">
               <span className="font-semibold text-foreground">
-                Atención 1 a 1
+                Atención privada 1 a 1
               </span>
-              <span>Sesiones adaptadas a tu evolución</span>
+              <span>Valoración y seguimiento adaptado</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="font-semibold text-foreground">
-                Enfoque multidisciplinar
+                4 especialidades
               </span>
-              <span>Fisioterapia, osteopatía y readaptación</span>
+              <span>Fisioterapia, enfermería, osteopatía y psicología</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="font-semibold text-foreground">
-                Reserva directa
+                Contacto directo
               </span>
-              <span>Agenda online en Doctoralia</span>
+              <span>WhatsApp y cita online en Doctoralia</span>
             </div>
           </div>
         </motion.div>
