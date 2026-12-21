@@ -1,9 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion, type Variants } from "framer-motion";
-
-type FilterKey = "todas" | "fisio" | "medicina";
 
 interface TestimonialItem {
   id: string;
@@ -11,7 +9,6 @@ interface TestimonialItem {
   date: string;
   specialist: string;
   treatment: string;
-  category: Exclude<FilterKey, "todas">;
   quote: string;
 }
 
@@ -22,7 +19,6 @@ const testimonials: TestimonialItem[] = [
     date: "18 de diciembre de 2026",
     specialist: "Edna Lizbeth Zárate Cantoral",
     treatment: "Drenaje linfático",
-    category: "fisio",
     quote:
       "Hoy fui, por primera vez, a tratarme mi postoperatorio, después de una intervención de cirujía estética. La veo muy PROFESIONAL",
   },
@@ -32,28 +28,25 @@ const testimonials: TestimonialItem[] = [
     date: "4 de diciembre de 2026",
     specialist: "Edna Lizbeth Zárate Cantoral",
     treatment: "Visita Fisioterapia",
-    category: "fisio",
     quote:
       "Llevo yendo varios años y no puedo estar más encantada. Liz es una gran profesional y súper amable y atenta. La recomiendo 100%",
   },
   {
-    id: "carlos-2026-12-03",
-    author: "Carlos M.",
-    date: "3 de diciembre de 2026",
+    id: "sc-2026-11-26",
+    author: "S.C.",
+    date: "26 de noviembre de 2026",
     specialist: "Edna Lizbeth Zárate Cantoral",
     treatment: "Visita Fisioterapia",
-    category: "fisio",
     quote:
-      "Muy recomendable, tratamiento de las contracturas muy efectivo",
+      "Gracias a su eficacia, profesionalidad y cercanía mis dolores de espalda están desapareciendo desde la segunda semana. Sin duda, la mejor fisioterapeuta que he conocido.",
   },
- 
 ];
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.08 },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
@@ -67,19 +60,12 @@ const cardVariants: Variants = {
 };
 
 export const Testimonials = () => {
-  const [filter, setFilter] = useState<FilterKey>("todas");
-
-  const filtered =
-    filter === "todas"
-      ? testimonials
-      : testimonials.filter((item) => item.category === filter);
-
   return (
     <section
       id="opiniones"
       className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24 border-t border-border/60"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
         <div>
           <span className="text-primary font-semibold text-xs mb-3 block uppercase tracking-[0.18em]">
             Opiniones Verificadas · Doctoralia
@@ -89,42 +75,24 @@ export const Testimonials = () => {
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {(
-            [
-              { key: "todas", label: "Todas" },
-              { key: "fisio", label: "Fisioterapia y drenaje" },
-              { key: "medicina", label: "Valoración médica" },
-            ] as const
-          ).map((tab) => {
-            const active = filter === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setFilter(tab.key)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  active
-                    ? "bg-primary text-white shadow-sm"
-                    : "bg-surface text-muted border border-border hover:text-foreground hover:border-primary/30"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        <a
+          href="https://www.doctoralia.es/clinicas/kine-salud-2"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-primary hover:text-primary-hover transition-colors whitespace-nowrap"
+        >
+          Ver todas en Doctoralia →
+        </a>
       </div>
 
       <motion.div
-        key={filter}
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: "some" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="grid grid-cols-1 md:grid-cols-3 gap-6"
       >
-        {filtered.map((item) => (
+        {testimonials.map((item) => (
           <motion.article
             key={item.id}
             variants={cardVariants}
@@ -153,29 +121,4 @@ export const Testimonials = () => {
                 <p className="font-semibold text-foreground text-sm">
                   {item.author}
                 </p>
-                <p className="text-muted mt-0.5">
-                  {item.specialist} · {item.treatment}
-                </p>
-              </div>
-              <span className="text-muted whitespace-nowrap">{item.date}</span>
-            </div>
-          </motion.article>
-        ))}
-      </motion.div>
-
-      <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-border/60 text-sm text-muted">
-        <p>
-          Reseñas recientes publicadas en Doctoralia (noviembre–diciembre de 2026).
-        </p>
-        <a
-          href="https://www.doctoralia.es/clinicas/kine-salud-2"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-primary hover:text-primary-hover transition-colors whitespace-nowrap"
-        >
-          Ver todas las reseñas en Doctoralia →
-        </a>
-      </div>
-    </section>
-  );
-};
+                <p className
