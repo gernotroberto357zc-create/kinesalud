@@ -1,48 +1,45 @@
 "use client";
 
-import React from 'react';
-import { motion, Variants } from 'framer-motion';
+import React from "react";
+import { motion, type Variants } from "framer-motion";
 
 interface ServiceItem {
   title: string;
   desc: string;
   tag: string;
   size: string;
-  bg: string;
+  featured?: boolean;
 }
 
 const services: ServiceItem[] = [
-  { 
-    title: "Fisioterapia", 
+  {
+    title: "Fisioterapia",
     tag: "Terapia Manual & Avanzada",
-    desc: "Recuperación funcional personalizada para lesiones deportivas, contracturas y dolores crónicos de espalda o articulaciones.", 
-    size: "md:col-span-2", 
-    bg: "bg-[#F5F5F7]" 
+    desc: "Recuperación funcional personalizada para lesiones deportivas, contracturas y dolores crónicos de espalda o articulaciones.",
+    size: "md:col-span-2",
+    featured: true,
   },
-  { 
-    title: "Osteopatía", 
+  {
+    title: "Osteopatía",
     tag: "Enfoque Integral",
-    desc: "Tratamiento estructural, visceral y craneal para devolver el equilibrio natural a tu cuerpo.", 
-    size: "md:col-span-1", 
-    bg: "bg-[#F5F5F7]" 
+    desc: "Tratamiento estructural, visceral y craneal para devolver el equilibrio natural a tu cuerpo.",
+    size: "md:col-span-1",
   },
-  { 
-    title: "Suelo Pélvico", 
+  {
+    title: "Suelo Pélvico",
     tag: "Salud Íntima",
-    desc: "Valoración especializada, prevención y recuperación postparto en un entorno cercano y confidencial.", 
-    size: "md:col-span-1", 
-    bg: "bg-[#F5F5F7]" 
+    desc: "Valoración especializada, prevención y recuperación postparto en un entorno cercano y confidencial.",
+    size: "md:col-span-1",
   },
-  { 
-    title: "Rehabilitación", 
+  {
+    title: "Rehabilitación",
     tag: "Readaptación Activa",
-    desc: "Programas de ejercicio terapéutico guiado para recuperar movilidad, fuerza y volver a tu mejor nivel con seguridad.", 
-    size: "md:col-span-2", 
-    bg: "bg-[#E8E8ED]" 
+    desc: "Programas de ejercicio terapéutico guiado para recuperar movilidad, fuerza y volver a tu mejor nivel con seguridad.",
+    size: "md:col-span-2",
   },
 ];
 
-// Sustituye por el número real de la clínica (con prefijo 34, sin + ni espacios)
+// Número real de la clínica (con prefijo 34, sin + ni espacios)
 const WHATSAPP_NUMBER = "34608765492";
 
 export const Services = () => {
@@ -50,21 +47,16 @@ export const Services = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
+      transition: { staggerChildren: 0.1 },
     },
   };
 
   const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { 
-        duration: 0.8, 
-        ease: [0.215, 0.61, 0.355, 1] 
-      } 
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
@@ -72,76 +64,90 @@ export const Services = () => {
     const message = encodeURIComponent(
       `Hola KineSalud, me gustaría pedir información o cita para ${serviceTitle}.`
     );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
-    <section id="tratamientos" className="max-w-6xl mx-auto px-6 py-24">
-      <motion.div 
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col mb-12"
+    <section
+      id="servicios"
+      className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.5 }}
+        className="flex flex-col mb-12 md:mb-14"
       >
-        <span className="text-teal-700 font-semibold text-sm mb-2 uppercase tracking-widest">
+        <span className="text-primary font-semibold text-xs mb-3 uppercase tracking-[0.18em]">
           Nuestras Especialidades
         </span>
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
-          Cuidado profesional <br /> para tu bienestar integral.
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground max-w-2xl">
+          Cuidado profesional para tu bienestar integral.
         </h2>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="grid grid-cols-1 md:grid-cols-3 gap-6"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ once: true, amount: "some" }}
       >
         {services.map((service, index) => (
-          <motion.div 
-            key={index} 
+          <motion.div
+            key={index}
             variants={cardVariants}
             onClick={() => handleServiceClick(service.title)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 handleServiceClick(service.title);
               }
             }}
-            whileHover={{ 
-              y: -8,
-              transition: { duration: 0.3, ease: "easeOut" }
-            }}
-            className={`${service.size} ${service.bg} p-8 md:p-10 rounded-[32px] flex flex-col justify-between min-h-[320px] transition-all duration-300 hover:shadow-xl hover:shadow-slate-300/50 group cursor-pointer border border-slate-200/80 hover:border-teal-600/30 relative overflow-hidden`}
+            whileHover={{ y: -4 }}
+            className={`${service.size} ${
+              service.featured
+                ? "bg-primary-soft/60 border-primary/20"
+                : "bg-surface border-border"
+            } p-8 md:p-10 rounded-3xl flex flex-col justify-between min-h-[290px] border transition-all duration-300 hover:border-primary/40 hover:shadow-[0_12px_32px_rgb(15,23,42,0.06)] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
           >
             <div>
-              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200/60 px-3 py-1 rounded-full mb-4">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-primary bg-primary-soft border border-primary/15 px-3 py-1 rounded-full mb-5">
                 {service.tag}
               </span>
-              <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 mb-3 transition-colors group-hover:text-teal-700">
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-3 transition-colors group-hover:text-primary">
                 {service.title}
               </h3>
-              <p className="text-slate-700 text-base md:text-lg leading-relaxed max-w-md">
+              <p className="text-muted text-base md:text-[17px] leading-relaxed max-w-md">
                 {service.desc}
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-6 mt-4 border-t border-slate-200/60">
-              <span className="text-sm font-semibold text-slate-700 group-hover:text-teal-700 transition-colors">
+            <div className="flex items-center justify-between pt-6 mt-6 border-t border-border/70">
+              <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                 Consultar tratamiento
               </span>
-              <motion.div 
-                whileTap={{ scale: 0.9 }}
-                className="bg-white text-slate-900 rounded-full p-3.5 shadow-sm border border-slate-200/70 group-hover:bg-teal-700 group-hover:text-white group-hover:border-teal-700 transition-all duration-300"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14m-7-7 7 7-7 7"/>
+              <div className="bg-background text-foreground rounded-full p-3 border border-border group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
                 </svg>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         ))}
