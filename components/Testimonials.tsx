@@ -46,36 +46,7 @@ const testimonials: TestimonialItem[] = [
     quote:
       "Muy recomendable, tratamiento de las contracturas muy efectivo",
   },
-  {
-    id: "sc-2026-11-26",
-    author: "S.C.",
-    date: "26 de noviembre de 2026",
-    specialist: "Edna Lizbeth Zárate Cantoral",
-    treatment: "Visita Fisioterapia",
-    category: "fisio",
-    quote:
-      "Gracias a su eficacia, profesionalidad y cercanía mis dolores de espalda están desapareciendo desde la segunda semana. Sin duda, la mejor fisioterapeuta que he conocido.",
-  },
-  {
-    id: "miguel-2026-11-26",
-    author: "Miguel Valera",
-    date: "26 de noviembre de 2026",
-    specialist: "Edna Lizbeth Zárate Cantoral",
-    treatment: "Visita Fisioterapia",
-    category: "fisio",
-    quote:
-      "Excelente trato, entendió mis síntomas a la primera y me dio buenos consejos para hacer en casa además de un fuerte masaje para tratar mi tendinitis. Muy contento!",
-  },
-  {
-    id: "dcl-2026-11-25",
-    author: "Dcl",
-    date: "25 de noviembre de 2026",
-    specialist: "Dra. Cristina Paz Romero",
-    treatment: "Valoración inicial",
-    category: "medicina",
-    quote:
-      "Fui hacerme una revisión en la cara y la Doctora me inyectó Nctf, me gustó como me lo aplicó y la forma de explicarme las cosas, muy buena atención, volveré pronto",
-  },
+ 
 ];
 
 const containerVariants: Variants = {
