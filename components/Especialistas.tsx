@@ -4,21 +4,32 @@ import React from "react";
 import { motion, type Variants } from "framer-motion";
 
 interface SpecialistItem {
+  id: string;
   name: string;
   role: string;
-  collegiate?: string;
+  reviewsLabel: string;
   bio: string;
+  focus: string[];
   image?: string;
+  doctoraliaUrl: string;
 }
+
+const WHATSAPP_NUMBER = "34608765492";
 
 const specialists: SpecialistItem[] = [
   {
-    name: "Edna Zárate Cantoral",
-    role: "Fisioterapeuta y Osteópata",
-    collegiate: "Col. por confirmar",
-    bio: "Enfoque clínico centrado en terapia manual, recuperación funcional y salud del suelo pélvico en Alcalá de Henares.",
-    // Coloca la imagen en public/images/edna.jpg o deja undefined para mostrar inicial
-    image: undefined,
+    id: "edna-zarate",
+    name: "Edna Lizbeth Zárate Cantoral",
+    role: "Fisioterapeuta",
+    reviewsLabel: "127 opiniones en Doctoralia",
+    bio: "Especialista en terapia manual, recuperación funcional y seguimiento de pacientes en Alcalá de Henares, con experiencia destacada en dolor de espalda, contracturas y drenaje linfático postoperatorio.",
+    focus: [
+      "Fisioterapia y contracturas",
+      "Drenaje linfático y postoperatorio",
+      "Recuperación funcional",
+    ],
+    image: undefined, // Coloca aquí la ruta en public/, p. ej. "/images/edna-zarate.jpg"
+    doctoraliaUrl: "https://www.doctoralia.es/clinicas/kine-salud-2",
   },
 ];
 
@@ -31,15 +42,22 @@ const containerVariants: Variants = {
 };
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export const Especialistas = () => {
+  const getWhatsAppUrl = (name: string) => {
+    const message = encodeURIComponent(
+      `Hola KineSalud, me gustaría pedir cita o información con ${name}.`
+    );
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+  };
+
   return (
     <section
       id="especialistas"
@@ -54,10 +72,10 @@ export const Especialistas = () => {
       >
         <div>
           <span className="text-primary font-semibold text-xs mb-3 block uppercase tracking-[0.18em]">
-            Equipo Clínico
+            Especialistas
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-            Especialistas dedicados a tu recuperación.
+            Conoce a tu fisioterapeuta.
           </h2>
         </div>
 
@@ -67,7 +85,7 @@ export const Especialistas = () => {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors whitespace-nowrap"
         >
-          <span>Ver disponibilidad en Doctoralia</span>
+          <span>Ver perfil en Doctoralia</span>
           <span aria-hidden="true">→</span>
         </a>
       </motion.div>
@@ -77,15 +95,15 @@ export const Especialistas = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: "some" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6"
       >
         {specialists.map((person) => (
           <motion.article
-            key={person.name}
+            key={person.id}
             variants={cardVariants}
-            className="bg-surface border border-border rounded-3xl overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/35 hover:shadow-[0_12px_32px_rgb(15,23,42,0.06)]"
+            className="lg:col-span-12 bg-surface border border-border rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-all duration-300 hover:border-primary/35 hover:shadow-[0_12px_32px_rgb(15,23,42,0.06)]"
           >
-            <div className="aspect-[4/5] w-full bg-primary-soft/50 flex items-center justify-center overflow-hidden border-b border-border/60">
+            <div className="md:col-span-4 min-h-[280px] bg-primary-soft/50 flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-border/60">
               {person.image ? (
                 <img
                   src={person.image}
@@ -93,34 +111,61 @@ export const Especialistas = () => {
                   className="w-full h-full object-cover object-top"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-full bg-primary/10 text-primary flex items-center justify-center text-3xl font-bold">
-                  {person.name
-                    .split(" ")
-                    .slice(0, 2)
-                    .map((part) => part[0])
-                    .join("")}
+                <div className="w-28 h-28 rounded-full bg-primary/12 text-primary flex items-center justify-center text-3xl font-bold tracking-tight">
+                  EZ
                 </div>
               )}
             </div>
 
-            <div className="p-7 flex-1 flex flex-col justify-between">
+            <div className="md:col-span-8 p-8 md:p-10 flex flex-col justify-between gap-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1.5">
-                  {person.role}
-                </p>
-                <h3 className="text-xl font-bold text-foreground mb-2">
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary bg-primary-soft border border-primary/15 px-3 py-1 rounded-full">
+                    {person.role}
+                  </span>
+                  <span className="text-xs font-medium text-muted">
+                    {person.reviewsLabel}
+                  </span>
+                </div>
+
+                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-3">
                   {person.name}
                 </h3>
-                <p className="text-sm text-muted leading-relaxed">
+
+                <p className="text-muted text-base leading-relaxed max-w-2xl mb-6">
                   {person.bio}
                 </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {person.focus.map((item) => (
+                    <span
+                      key={item}
+                      className="text-xs font-medium text-foreground/85 bg-background border border-border px-3 py-1.5 rounded-full"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              {person.collegiate && (
-                <p className="mt-5 pt-4 border-t border-border/70 text-xs text-muted">
-                  {person.collegiate}
-                </p>
-              )}
+              <div className="pt-6 border-t border-border/70 flex flex-wrap items-center gap-3">
+                <a
+                  href={getWhatsAppUrl(person.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold bg-primary text-white hover:bg-primary-hover transition-colors"
+                >
+                  Pedir cita por WhatsApp
+                </a>
+                <a
+                  href={person.doctoraliaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold border border-border text-foreground hover:bg-background transition-colors"
+                >
+                  Ver en Doctoralia
+                </a>
+              </div>
             </div>
           </motion.article>
         ))}
