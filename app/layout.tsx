@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -27,6 +28,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground font-sans antialiased flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
+        <WhatsAppButton />
       </body>
     </html>
   );
