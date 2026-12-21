@@ -1,174 +1,156 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion, type Variants } from "framer-motion";
 
-type SpecialtyKey = "todas" | "fisioterapia" | "enfermeria" | "osteopatia" | "psicologia";
-
 interface SpecialtyItem {
-  id: Exclude<SpecialtyKey, "todas">;
+  id: string;
   title: string;
   desc: string;
-  featured?: boolean;
+  icon: React.ReactNode;
 }
+
+const WHATSAPP_NUMBER = "34608765492";
 
 const specialties: SpecialtyItem[] = [
   {
     id: "fisioterapia",
     title: "Fisioterapia",
-    desc: "Recuperación funcional, terapia manual, drenaje linfático y rehabilitación adaptada a cada paciente.",
-    featured: true,
+    desc: "Nuestros tratamientos de fisioterapia mejorarán tus dolencias, restaurarán tu movimiento y optimizarán la funcionalidad de tu cuerpo.",
+    icon: (
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+        <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+        <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+      </svg>
+    ),
   },
   {
     id: "enfermeria",
     title: "Enfermería",
-    desc: "Cuidados sanitarios y procedimientos en consulta con un trato cercano y protocolizado.",
+    desc: "Cuidados sanitarios y procedimientos en clínica con un trato cercano, seguro y totalmente personalizado para ti.",
+    icon: (
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 2v2" />
+        <path d="M5 2v2" />
+        <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+        <path d="M8 15a6 6 0 0 0 12 0v-3" />
+        <circle cx="20" cy="10" r="2" />
+      </svg>
+    ),
   },
   {
     id: "osteopatia",
     title: "Osteopatía",
-    desc: "Abordaje estructural y valoración integral para recuperar el equilibrio musculoesquelético.",
+    desc: "Abordaje integral y manual orientado a devolver el equilibrio natural de tu cuerpo y aliviar tensiones persistentes.",
+    icon: (
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="5" r="2" />
+        <path d="m5 9 7 1 7-1" />
+        <path d="M12 10v5" />
+        <path d="m8 21 4-6 4 6" />
+      </svg>
+    ),
   },
   {
     id: "psicologia",
     title: "Psicología",
-    desc: "Acompañamiento psicológico presencial y online con enfoque profesional y confidencial.",
+    desc: "Atención psicológica para superar tus desafíos emocionales, mejorar tu bienestar mental y vivir una vida plena y significativa.",
+    icon: (
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    ),
   },
 ];
 
-const tabs: { key: SpecialtyKey; label: string }[] = [
-  { key: "todas", label: "Mostrar todos" },
-  { key: "fisioterapia", label: "Fisioterapia" },
-  { key: "enfermeria", label: "Enfermería" },
-  { key: "osteopatia", label: "Osteopatía" },
-  { key: "psicologia", label: "Psicología" },
-];
-
-const WHATSAPP_NUMBER = "34608765492";
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
+  },
+};
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export const Services = () => {
-  const [selected, setSelected] = useState<SpecialtyKey>("todas");
-
-  const visibleItems =
-    selected === "todas"
-      ? specialties
-      : specialties.filter((item) => item.id === selected);
-
-  const openWhatsApp = (title: string) => {
+  const getWhatsAppUrl = (title: string) => {
     const message = encodeURIComponent(
-      `Hola KineSalud, me gustaría pedir información sobre la especialidad de ${title}.`
+      `Hola KineSalud, me gustaría informarme sobre ${title}.`
     );
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
   };
 
   return (
     <section
       id="servicios"
-      className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24"
+      className="max-w-7xl mx-auto px-6 py-20 md:py-28 scroll-mt-24"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
-        <div>
-          <span className="text-primary font-semibold text-xs mb-3 block uppercase tracking-[0.18em]">
-            Nuestras especialidades
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-            Atención clínica en Alcalá de Henares.
-          </h2>
-        </div>
-
-        <a
-          href="https://www.doctoralia.es/clinicas/kine-salud-2"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm font-semibold text-primary hover:text-primary-hover transition-colors whitespace-nowrap"
-        >
-          Ver ficha en Doctoralia →
-        </a>
+      <div className="text-center mb-14 md:mb-16">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1e5f5f]">
+          Nuestros servicios y tratamientos
+        </h2>
       </div>
 
-      {/* Pestañas de filtro */}
-      <div className="flex flex-wrap gap-2 mb-10">
-        {tabs.map((tab) => {
-          const active = selected === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setSelected(tab.key)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                active
-                  ? "bg-primary text-white shadow-sm"
-                  : "bg-surface text-muted border border-border hover:text-foreground hover:border-primary/35"
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Grid limpio */}
       <motion.div
-        key={selected}
+        variants={containerVariants}
         initial="hidden"
-        animate="visible"
-        transition={{ staggerChildren: 0.08 }}
-        className={`grid grid-cols-1 gap-6 ${
-          visibleItems.length === 1 ? "max-w-xl" : "md:grid-cols-2"
-        }`}
+        whileInView="visible"
+        viewport={{ once: true, amount: "some" }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7"
       >
-        {visibleItems.map((item) => (
+        {specialties.map((item) => (
           <motion.article
             key={item.id}
             variants={cardVariants}
-            className={`${
-              item.featured
-                ? "bg-primary-soft/55 border-primary/25"
-                : "bg-surface border-border"
-            } rounded-3xl p-8 border flex flex-col justify-between gap-6 hover:border-primary/40 hover:shadow-[0_14px_34px_rgb(15,23,42,0.06)] transition-all`}
+            className="group relative bg-white rounded-2xl p-7 md:p-8 flex flex-col justify-between shadow-[0_10px_30px_rgba(15,23,42,0.05)] hover:shadow-[0_16px_38px_rgba(15,23,42,0.09)] border-t-[3px] border-t-transparent hover:border-t-[#2cb1ad] transition-all duration-300"
           >
-            <div>
-              <h3 className="text-2xl font-bold tracking-tight text-foreground mb-2.5">
-                {item.title}
-              </h3>
-              <p className="text-sm md:text-[15px] text-muted leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-border/70 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => openWhatsApp(item.title)}
-                className="text-sm font-semibold text-primary hover:text-primary-hover transition-colors cursor-pointer"
-              >
-                Consultar por WhatsApp →
-              </button>
-              <a
-                href="https://www.doctoralia.es/clinicas/kine-salud-2"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-muted hover:text-foreground transition-colors"
-              >
-                Cita online
-              </a>
-            </div>
-          </motion.article>
-        ))}
-      </motion.div>
-    </section>
-  );
-};
