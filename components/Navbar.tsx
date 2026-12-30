@@ -6,6 +6,7 @@ import Link from "next/link";
 const NAV_LINKS = [
   { label: "Tratamientos", href: "#servicios" },
   { label: "Especialistas", href: "#especialistas" },
+  { label: "Ofertas", href: "#ofertas" },
   { label: "La Clínica", href: "#clinica" },
   { label: "Contacto", href: "#contacto" },
 ];
