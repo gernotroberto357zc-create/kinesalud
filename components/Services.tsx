@@ -1,22 +1,35 @@
 "use client";
 
-import React from "react";
-import { motion, type Variants } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 
 interface SpecialtyItem {
   id: string;
   title: string;
   desc: string;
   icon: React.ReactNode;
+  subservices?: string[];
 }
 
 const WHATSAPP_NUMBER = "34608765492";
+
+const FISIOTERAPIA_SUBSERVICES: string[] = [
+  "Fisioterapia deportiva",
+  "Fisioterapia del ATM",
+  "Fisioterapia para cólico de Lactante",
+  "Fisioterapia para embarazadas",
+  "Drenaje linfático",
+  "Tratamiento anticelulitico",
+  "Fisioterapia dermofuncional",
+  "Fisioterapia Linfedema",
+];
 
 const specialties: SpecialtyItem[] = [
   {
     id: "fisioterapia",
     title: "Fisioterapia",
     desc: "Nuestros tratamientos de fisioterapia mejorarán tus dolencias, restaurarán tu movimiento y optimizarán la funcionalidad de tu cuerpo.",
+    subservices: FISIOTERAPIA_SUBSERVICES,
     icon: (
       <svg
         width="26"
@@ -123,11 +136,25 @@ const cardVariants: Variants = {
 };
 
 export const Services = () => {
-  const getWhatsAppUrl = (title: string) => {
-    const message = encodeURIComponent(
-      `Hola KineSalud, me gustaría informarme sobre ${title}.`
-    );
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+  const [physioOpen, setPhysioOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncFromHash = () => {
+      if (window.location.hash === "#servicios-fisioterapia") {
+        setPhysioOpen(true);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const getWhatsAppUrl = (title: string, isSubservice = false) => {
+    const text = isSubservice
+      ? `Hola KineSalud, me gustaría informarme sobre ${title} en Alcalá de Henares.`
+      : `Hola KineSalud, me gustaría informarme sobre ${title}.`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -135,6 +162,8 @@ export const Services = () => {
       id="servicios"
       className="max-w-7xl mx-auto px-6 py-20 md:py-28 scroll-mt-24"
     >
+      <div id="servicios-fisioterapia" className="sr-only" />
+
       <div className="text-center mb-14 md:mb-16">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1e5f5f]">
           Nuestros servicios y tratamientos
@@ -146,11 +175,117 @@ export const Services = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: "some" }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7 items-start"
       >
-        {specialties.map((item) => (
-          <motion.article
-            key={item.id}
-            variants={cardVariants}
-            className="group relative bg-white rounded-2xl p-7 md:p-8 flex flex-col justify-between shadow-[0_10px_30px_rgba(15,23,42,0.05)] hover:shadow-[0_16px_38px_rgba(15,23,42,0.09)] border-t-[3px] border-t-transparent hover:border-t-[#2cb1ad] transition-all duration-300"
-          >
+        {specialties.map((item) => {
+          const isPhysio = item.id === "fisioterapia";
+
+          return (
+            <motion.article
+              key={item.id}
+              variants={cardVariants}
+              className="group relative bg-white rounded-2xl p-7 md:p-8 flex flex-col justify-between shadow-[0_10px_30px_rgba(15,23,42,0.05)] hover:shadow-[0_16px_38px_rgba(15,23,42,0.09)] border-t-[3px] border-t-transparent hover:border-t-[#2cb1ad] transition-all duration-300"
+            >
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#1e5f5f]/10 text-[#1e5f5f] flex items-center justify-center mb-5">
+                  {item.icon}
+                </div>
+
+                {isPhysio ? (
+                  <button
+                    type="button"
+                    onClick={() => setPhysioOpen((prev) => !prev)}
+                    aria-expanded={physioOpen}
+                    aria-controls="subservicios-fisioterapia"
+                    className="w-full text-left flex items-center justify-between gap-2 cursor-pointer mb-3"
+                  >
+                    <h3 className="text-xl font-bold text-[#1e5f5f] group-hover:text-[#2cb1ad] transition-colors">
+                      {item.title}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className={`text-sm font-semibold text-[#1e5f5f] transition-transform duration-200 ${
+                        physioOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+                ) : (
+                  <h3 className="text-xl font-bold text-[#1e5f5f] mb-3">
+                    {item.title}
+                  </h3>
+                )}
+
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {item.desc}
+                </p>
+
+                {isPhysio && item.subservices && (
+                  <AnimatePresence initial={false}>
+                    {physioOpen && (
+                      <motion.ul
+                        id="subservicios-fisioterapia"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="mt-4 pt-4 border-t border-slate-200 space-y-2 overflow-hidden"
+                      >
+                        {item.subservices.map((sub) => (
+                          <li key={sub}>
+                            <a
+                              href={getWhatsAppUrl(sub, true)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-[#1e5f5f]/10 hover:text-[#1e5f5f] transition-colors"
+                            >
+                              <span>{sub}</span>
+                              <span className="text-[#1e5f5f] font-semibold shrink-0">
+                                Infórmate aquí →
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+                )}
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                {isPhysio ? (
+                  <button
+                    type="button"
+                    onClick={() => setPhysioOpen((prev) => !prev)}
+                    className="text-sm font-semibold text-[#1e5f5f] hover:text-[#2cb1ad] transition-colors cursor-pointer"
+                  >
+                    {physioOpen ? "Ocultar tratamientos" : "Ver tratamientos"}
+                  </button>
+                ) : (
+                  <a
+                    href={getWhatsAppUrl(item.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#1e5f5f] hover:text-[#2cb1ad] transition-colors"
+                  >
+                    Infórmate aquí →
+                  </a>
+                )}
+
+                <a
+                  href={getWhatsAppUrl(item.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-slate-500 hover:text-[#1e5f5f] transition-colors"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </motion.article>
+          );
+        })}
+      </motion.div>
+    </section>
+  );
+};
