@@ -14,6 +14,7 @@ interface ShowcaseCard {
   specialist: string;
   description: string;
   image: string;
+  imagePosition?: string;
   href: string;
 }
 
@@ -24,22 +25,25 @@ const cards: ShowcaseCard[] = [
     description:
       "Recupera tu movilidad, alivia el dolor y mejora tu calidad de vida.",
     image: "/Liz.JPEG",
+    imagePosition: "object-[50%_20%]",
     href: "#especialistas",
   },
   {
     title: "Medicina estética",
-    specialist: "Consulta sanitaria privada",
+    specialist: "Dra. Cristina Paz",
     description:
       "Tratamientos orientados al cuidado cutáneo y la recuperación tisular.",
     image: "/Cristina.jpeg",
+    imagePosition: "object-[50%_15%]",
     href: "#servicios",
   },
   {
     title: "Psicología",
-    specialist: "Acompañamiento clínico",
+    specialist: "Nuria Castillo Célix",
     description:
       "Cuida tu salud emocional, gestiona el estrés y mejora tu bienestar.",
     image: "/Nuria.jpeg",
+    imagePosition: "object-[50%_20%]",
     href: "#servicios",
   },
 ];
@@ -102,13 +106,13 @@ export function EditorialHeroShowcase() {
               href={card.href}
               className="group bg-surface border border-border rounded-3xl overflow-hidden shadow-[0_14px_34px_rgba(15,23,42,0.06)] hover:border-primary/40 transition-all flex flex-col"
             >
-              <div className="relative aspect-[16/10] w-full bg-primary-soft overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-primary-soft overflow-hidden">
                 <Image
                   src={card.image}
                   alt={`${card.title} — ${card.specialist}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                  className={`object-cover ${card.imagePosition ?? "object-top"} group-hover:scale-[1.02] transition-transform duration-300`}
                 />
               </div>
 
