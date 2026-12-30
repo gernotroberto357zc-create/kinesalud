@@ -14,7 +14,7 @@ interface ShowcaseCard {
   specialist: string;
   description: string;
   image: string;
-  imagePosition?: string;
+  objectPosition?: string;
   href: string;
 }
 
@@ -25,8 +25,8 @@ const cards: ShowcaseCard[] = [
     description:
       "Recupera tu movilidad, alivia el dolor y mejora tu calidad de vida.",
     image: "/Liz.JPEG",
-    imagePosition: "object-[50%_20%]",
-    href: "#especialistas",
+    objectPosition: "50% 65%",
+    href: "#servicios-fisioterapia",
   },
   {
     title: "Medicina estética",
@@ -34,7 +34,7 @@ const cards: ShowcaseCard[] = [
     description:
       "Tratamientos orientados al cuidado cutáneo y la recuperación tisular.",
     image: "/Cristina.jpeg",
-    imagePosition: "object-[50%_15%]",
+    objectPosition: "50% 20%",
     href: "#servicios",
   },
   {
@@ -43,7 +43,7 @@ const cards: ShowcaseCard[] = [
     description:
       "Cuida tu salud emocional, gestiona el estrés y mejora tu bienestar.",
     image: "/Nuria.jpeg",
-    imagePosition: "object-[50%_20%]",
+    objectPosition: "50% 25%",
     href: "#servicios",
   },
 ];
@@ -112,7 +112,8 @@ export function EditorialHeroShowcase() {
                   alt={`${card.title} — ${card.specialist}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className={`object-cover ${card.imagePosition ?? "object-top"} group-hover:scale-[1.02] transition-transform duration-300`}
+                  style={{ objectPosition: card.objectPosition ?? "50% 25%" }}
+                  className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
               </div>
 
