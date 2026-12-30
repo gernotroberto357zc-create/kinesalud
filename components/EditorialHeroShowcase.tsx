@@ -98,15 +98,15 @@ export function EditorialHeroShowcase() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 -mt-12 md:-mt-24 relative z-20 pb-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="max-w-6xl mx-auto px-6 -mt-12 md:-mt-24 relative z-20 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cards.map((card) => (
             <Link
               key={card.title}
               href={card.href}
               className="group bg-surface border border-border rounded-3xl overflow-hidden shadow-[0_14px_34px_rgba(15,23,42,0.06)] hover:border-primary/40 transition-all flex flex-col"
             >
-              <div className="relative aspect-[4/3] w-full bg-primary-soft overflow-hidden">
+              <div className="relative aspect-[5/4] w-full bg-primary-soft overflow-hidden">
                 <Image
                   src={card.image}
                   alt={`${card.title} — ${card.specialist}`}
@@ -117,20 +117,20 @@ export function EditorialHeroShowcase() {
                 />
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div className="px-6 py-7 md:px-7 md:py-8 flex-1 flex flex-col justify-between gap-5">
                 <div>
                   <h2 className="font-editorial text-2xl text-foreground">
                     {card.title}
                   </h2>
-                  <p className="text-xs font-semibold text-primary mt-0.5">
+                  <p className="text-xs font-semibold text-primary mt-1">
                     {card.specialist}
                   </p>
-                  <p className="text-sm text-muted mt-2 leading-relaxed">
+                  <p className="text-sm text-muted mt-3 leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
-                <div className="flex justify-end text-foreground group-hover:text-primary transition-colors">
+                <div className="pt-2 flex justify-end text-foreground group-hover:text-primary transition-colors">
                   <span aria-hidden="true">→</span>
                 </div>
               </div>
@@ -138,7 +138,7 @@ export function EditorialHeroShowcase() {
           ))}
         </div>
 
-        <div className="mt-10 flex items-center gap-4 text-center">
+        <div className="mt-12 flex items-center gap-4 text-center">
           <div className="h-px flex-1 bg-border" />
           <p className="font-editorial italic text-lg sm:text-xl text-foreground/90">
             Tu bienestar es nuestra prioridad
